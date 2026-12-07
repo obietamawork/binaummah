@@ -1,0 +1,126 @@
+# Root .htaccess for public_html
+# Security + SEO friendly + rewrite to index.php
+
+# Debug: Test if .htaccess is being read
+# RewriteLog /tmp/rewrite.log
+
+# RewriteLogLevel 3
+
+# Test rule - if this works, /test-htaccess will redirect to Google
+# RewriteRule ^test-htaccess$ https://google.com [R=302,L]
+
+# Test rewrite rule for mod_rewrite check
+# RewriteRule ^test-rewrite-check$ test-rewrite.php?rewrite_test=1 [L]
+
+# Force HTTPS (skip on localhost/dev) - DISABLED temporarily for debugging
+RewriteEngine On
+# RewriteCond %{HTTPS} !=on [OR]
+# RewriteCond %{HTTP:X-Forwarded-Proto} !https
+# RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$
+# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Canonical host: force non-www to avoid session/cookie split (skip on localhost)
+RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+# Disable directory listing and MultiViews
+Options -Indexes -MultiViews
+
+# Block access to sensitive files
+<FilesMatch "(?i)^(composer\.(json|lock)|package(-lock)?\.json|webpack\.config\.(js|json)|phpunit\.xml|\.env|.*\.sql|.*\.ini|README(\.md)?|LICENSE|\.git.*|\.htaccess)$">
+  Require all denied
+</FilesMatch>
+
+# Protect hidden dotfiles (e.g., .env, .git, etc.)
+# Allow regular files like index.php, style.css, logo.png to be served normally
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+
+# Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), accelerometer=(), gyroscope=(), magnetometer=(), payment=()"
+</IfModule>
+
+# Ensure Authorization header is passed to PHP (useful for CGI/FastCGI like XAMPP)
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Authorization "^(.*)" HTTP_AUTHORIZATION=$1
+  SetEnvIfNoCase Authorization "^(.*)" REDIRECT_HTTP_AUTHORIZATION=$1
+</IfModule>
+
+# Only send HSTS when on HTTPS (browsers ignore over HTTP)
+<If "%{HTTPS} == 'on'">
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+</If>
+
+# Cache policy (tune as needed)
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 7 days"
+  ExpiresByType application/javascript "access plus 7 days"
+  ExpiresByType image/svg+xml "access plus 30 days"
+  ExpiresByType image/png "access plus 30 days"
+  ExpiresByType image/jpeg "access plus 30 days"
+  ExpiresByType image/webp "access plus 30 days"
+  ExpiresDefault "access plus 1 hour"
+</IfModule>
+
+# Compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Pretty URL for program detail by slug (subfolder-safe)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^program/([^/]+)/?$ program/index.php?slug=$1 [QSA,L]
+
+# Pretty URL for dokumentasi detail by slug (subfolder-safe)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^dokumentasi/([^/]+)/?$ dokumentasi/index.php?slug=$1 [QSA,L]
+
+# Pretty URL for artikel detail by slug (subfolder-safe)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^artikel/([^/]+)/?$ artikel/index.php?slug=$1 [QSA,L]
+
+# Rewrite to front controller - simplified version
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !^/api/
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+DirectoryIndex index.php index.html
+
+# BEGIN cPanel-generated php ini directives, do not edit
+# Manual editing of this file may result in unexpected behavior.
+# To make changes to this file, use the cPanel MultiPHP INI Editor (Home >> Software >> MultiPHP INI Editor)
+# For more information, read our documentation (https://go.cpanel.net/EA4ModifyINI)
+<IfModule php8_module>
+   php_flag display_errors Off
+   php_value max_execution_time 30
+   php_value max_input_time 120
+   php_value max_input_vars 1000
+   php_value memory_limit 501M
+   php_value post_max_size 500M
+   php_value session.gc_maxlifetime 1440
+   php_value upload_max_filesize 51M
+   php_flag zlib.output_compression Off
+</IfModule>
+<IfModule lsapi_module>
+   php_flag display_errors Off
+   php_value max_execution_time 30
+   php_value max_input_time 120
+   php_value max_input_vars 1000
+   php_value memory_limit 501M
+   php_value post_max_size 500M
+   php_value session.gc_maxlifetime 1440
+   php_value upload_max_filesize 51M
+   php_flag zlib.output_compression Off
+</IfModule>
+# END cPanel-generated php ini directives, do not edit

@@ -1,0 +1,7 @@
+{
+    "require": {
+        "midtrans/midtrans-php": "^2.6",
+        "spomky-labs/otphp": "^11.2",
+        "bacon/bacon-qr-code": "^2.0"
+    }
+}

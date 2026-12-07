@@ -1,0 +1,8 @@
+Set Payment Notification URL in Midtrans dashboard to:
+
+https://your-domain.example.com/api/qris/notification.php
+
+(Replace domain with production domain). For local testing via tunneling (e.g., ngrok):
+https://<ngrok-id>.ngrok-free.app/api/qris/notification.php
+
+Ensure firewall allows Midtrans IPs or disable temporary IP allowlist for testing.

@@ -1,0 +1,42 @@
+# 🔒 PRIVATE ASSETS SECURITY - DEVELOPMENT MODE 🔒
+# 🔧 TEMPORARY: Direct access enabled for debugging
+
+# Allow all files untuk development testing
+<Files "*">
+    Order Allow,Deny
+    Allow from all
+</Files>
+
+# Security Headers (Developer-friendly)
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options SAMEORIGIN
+    Header always set X-XSS-Protection "0"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Development CSP - very permissive untuk debugging
+    Header always set Content-Security-Policy "default-src 'self' 'unsafe-inline' 'unsafe-eval'; script-src 'self' 'unsafe-inline' 'unsafe-eval' data:; style-src 'self' 'unsafe-inline'; object-src 'none'"
+</IfModule>
+
+# Prevent access to sensitive files
+<FilesMatch "\.(log|ini|conf|bak|backup|old|tmp)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>
+
+# Disable directory browsing
+Options -Indexes
+
+# Block common attack patterns
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block SQL injection attempts
+    RewriteCond %{QUERY_STRING} (\<|%3C).*script.*(\>|%3E) [NC,OR]
+    RewriteCond %{QUERY_STRING} GLOBALS(=|\[|\%[0-9A-Z]{0,2}) [OR]
+    RewriteCond %{QUERY_STRING} union([^s]*s)+elect [NC]
+    RewriteRule .* - [F,L]
+
+    # Block path traversal attempts
+    RewriteCond %{QUERY_STRING} \.\./\.\./\.\./
+    RewriteRule .* - [F,L]
+</IfModule>

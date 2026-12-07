@@ -1,0 +1,237 @@
+/* ===== PROGRAM MODAL - TAILWIND COMPATIBLE STYLES ===== */
+
+/* SweetAlert2 Modal Container Override */
+.swal2-container.swal-program-container {
+    z-index: 10000;
+}
+
+.swal2-popup.swal-program-popup {
+    width: 95vw !important;
+    max-width: 900px !important;
+    max-height: 90vh !important;
+    border-radius: 1rem !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+    overflow: hidden !important;
+}
+
+.swal2-title.swal-program-title {
+    font-size: 1.5rem !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+    margin: 1.5rem 1.5rem 0.5rem 1.5rem !important;
+    padding: 0 !important;
+}
+
+.swal2-html-container.swal-program-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-height: 70vh !important;
+    overflow-y: auto !important;
+    text-align: left !important; /* Override SweetAlert2 default center alignment */
+}
+
+.swal2-actions.swal-program-actions {
+    margin: 1.5rem !important;
+    gap: 0.75rem !important;
+    justify-content: center !important;
+}
+
+.swal2-confirm.swal-program-confirm,
+.swal2-cancel.swal-program-cancel {
+    margin: 0 !important;
+    padding: 0.75rem 2rem !important;
+    border-radius: 0.5rem !important;
+    font-weight: 600 !important;
+    font-size: 0.875rem !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+    outline: none !important;
+}
+
+.swal2-confirm.swal-program-confirm {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: white !important;
+}
+
+.swal2-confirm.swal-program-confirm:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3) !important;
+}
+
+.swal2-cancel.swal-program-cancel {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: white !important;
+}
+
+.swal2-cancel.swal-program-cancel:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 8px 25px rgba(239, 68, 68, 0.3) !important;
+}
+
+/* Form Container with TailwindCSS */
+.program-modal-form {
+    /* Using Tailwind classes: p-6 space-y-6 */
+}
+
+.form-section-card {
+    /* Using Tailwind classes: bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden */
+}
+
+.form-section-header {
+    /* Using Tailwind classes: bg-gradient-to-r from-blue-500 to-blue-600 px-6 py-4 */
+}
+
+.form-section-title {
+    /* Using Tailwind classes: flex items-center space-x-3 text-white font-semibold text-lg */
+}
+
+.form-section-body {
+    /* Using Tailwind classes: p-6 space-y-4 */
+}
+
+.form-field {
+    /* Using Tailwind classes: space-y-2 */
+}
+
+.form-label {
+    /* Using Tailwind classes: flex items-center space-x-2 text-sm font-medium text-gray-700 */
+}
+
+.form-input-base {
+    /* Using Tailwind classes: w-full px-4 py-3 border border-gray-300 rounded-lg text-sm */
+    /* focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 */
+}
+
+.form-grid-2 {
+    /* Using Tailwind classes: grid grid-cols-1 md:grid-cols-2 gap-4 */
+}
+
+.char-counter-style {
+    /* Using Tailwind classes: text-right text-xs text-gray-500 mt-1 */
+}
+
+.field-hint-style {
+    /* Using Tailwind classes: text-xs text-gray-500 mt-1 flex items-center space-x-1 */
+}
+
+.upload-zone {
+    /* Using Tailwind classes: border-2 border-dashed border-gray-300 rounded-xl p-8 text-center */
+    /* hover:border-blue-400 hover:bg-blue-50 transition-all duration-300 cursor-pointer */
+}
+
+.upload-zone-active {
+    /* Using Tailwind classes: border-blue-500 bg-blue-50 scale-105 */
+}
+
+.upload-placeholder {
+    /* Using Tailwind classes: space-y-3 */
+}
+
+.upload-icon {
+    /* Using Tailwind classes: text-4xl text-gray-400 */
+}
+
+.upload-text {
+    /* Using Tailwind classes: text-sm font-medium text-gray-600 */
+}
+
+.upload-hint {
+    /* Using Tailwind classes: text-xs text-gray-500 */
+}
+
+.checkbox-container {
+    /* Using Tailwind classes: bg-gray-50 rounded-lg p-4 border border-gray-200 */
+}
+
+.checkbox-wrapper {
+    /* Using Tailwind classes: flex items-start space-x-3 */
+}
+
+.checkbox-input {
+    /* Using Tailwind classes: h-5 w-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 */
+}
+
+.checkbox-label-text {
+    /* Using Tailwind classes: text-sm font-medium text-gray-700 flex items-center space-x-2 */
+}
+
+.checkbox-description {
+    /* Using Tailwind classes: text-xs text-gray-500 mt-1 */
+}
+
+.remove-image-btn {
+    /* Using Tailwind classes: mt-3 px-4 py-2 bg-red-500 text-white rounded-lg text-sm font-medium */
+    /* hover:bg-red-600 transition-colors duration-200 */
+}
+
+/* Mobile Responsive Overrides */
+@media (max-width: 768px) {
+    .swal2-popup.swal-program-popup {
+        width: 95vw !important;
+        margin: 0.5rem !important;
+    }
+
+    .swal2-title.swal-program-title {
+        font-size: 1.25rem !important;
+        margin: 1rem 1rem 0.5rem 1rem !important;
+    }
+
+    .swal2-actions.swal-program-actions {
+        margin: 1rem !important;
+        flex-direction: column !important;
+    }
+
+    .swal2-confirm.swal-program-confirm,
+    .swal2-cancel.swal-program-cancel {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+/* Image Preview Styles */
+.image-preview-container {
+    position: relative;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    border: 2px solid #e5e7eb;
+}
+
+.image-preview {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.image-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    color: white;
+}
+
+.image-preview-container:hover .image-overlay {
+    opacity: 1;
+}
+
+.image-overlay-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.image-overlay-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+}

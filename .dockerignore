@@ -1,0 +1,9 @@
+.git
+.gitignore
+*.md
+docker-init-db
+docker-compose.yml
+Dockerfile
+.dockerignore
+logs/
+public_html/error_log

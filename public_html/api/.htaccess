@@ -1,0 +1,19 @@
+# API root .htaccess
+# Route subpaths to each module's index.php if not a real file/dir
+Options -Indexes -MultiViews
+
+RewriteEngine On
+
+# Allow existing files/dirs
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# If a PHP file with the same name exists, serve it (supports /api/pesan-doa => pesan-doa.php)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+)$ $1.php [QSA,L]
+
+# For requests like /api/<module>/... route to /api/<module>/index.php
+RewriteRule ^([^/]+)/?.*$ $1/index.php [QSA,L]

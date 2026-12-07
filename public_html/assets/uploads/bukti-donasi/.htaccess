@@ -1,0 +1,8 @@
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+# Block PHP/PHAR and similar from running
+<FilesMatch \"\\.(php|phtml|php[0-9]|phar)$\">
+  Require all denied
+</FilesMatch>
+Options -ExecCGI

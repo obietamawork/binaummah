@@ -1,0 +1,26 @@
+{
+  "name": "bmtbinaummah",
+  "version": "1.0.0",
+  "description": "Website donasi ini dibangun menggunakan PHP HMVC Native, HTML, TailwindCSS, ChartJS, dan jQuery. Website terdiri dari dua bagian utama: Public (untuk pengunjung) dan Private (untuk admin/CMS).\r ### Fokus Program\r Website ini memfokuskan pada program-program donasi dan infaq, serta donasi umum. Setiap program dapat dikelola dan dipantau melalui dashboard admin, sehingga transparansi dan akuntabilitas tetap terjaga.",
+  "main": "index.js",
+  "scripts": {
+    "build-css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --config ./assets/js/tailwind.config.js && copy assets\\css\\output.css assets\\css\\tailwind-compiled.css",
+    "watch-css": "tailwindcss -i ./assets/css/input.css -o ./assets/css/output.css --config ./assets/js/tailwind.config.js --watch",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "tailwindcss": "^3.4.0"
+  },
+  "dependencies": {
+    "@tailwindcss/aspect-ratio": "^0.4.2",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "chart.js": "^4.5.0",
+    "jquery": "^3.7.1",
+    "sweetalert2": "^11.22.4",
+    "swiper": "^11.2.10"
+  }
+}

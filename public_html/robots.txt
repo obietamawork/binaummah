@@ -1,0 +1,26 @@
+# Robots.txt for BINA UMMAH
+# Allow all search engines to crawl the site
+
+User-agent: *
+Allow: /
+
+# Block private admin area
+Disallow: /bu-auth_entry25/
+Disallow: /BMT-bu-4dM1N_x2025/
+Disallow: /req-init50-login1/
+Disallow: /req-init50-auth25/
+Disallow: /set/
+Disallow: /api/admin/
+Disallow: /api/auth/
+Disallow: /api/2fa/
+
+# Block secure endpoints
+Disallow: /secure-asset.php
+Disallow: /secure-bukti.php
+Disallow: /secure-profile.php
+
+# Block uploads directory browsing (but allow individual files)
+Disallow: /assets/uploads/*?
+
+# Sitemap location
+Sitemap: https://binaummah.com/sitemap.xml

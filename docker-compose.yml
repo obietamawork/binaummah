@@ -1,0 +1,69 @@
+services:
+  web:
+    build: .
+    container_name: binaummah-web
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+      - ./docker-php.ini:/usr/local/etc/php/conf.d/custom.ini
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - APP_ENV=development
+      - MIDTRANS_ENV=sandbox
+      - ALLOW_CDN=1
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=binaummah
+      - DB_USER=binaummah_user
+      - DB_PASS=binaummah_pass
+    restart: unless-stopped
+    networks:
+      - binaummah-net
+
+  db:
+    image: mysql:8.0
+    container_name: binaummah-db
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: binaummah
+      MYSQL_USER: binaummah_user
+      MYSQL_PASSWORD: binaummah_pass
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./docker-init-db:/docker-entrypoint-initdb.d
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    networks:
+      - binaummah-net
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    container_name: binaummah-pma
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: root
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    networks:
+      - binaummah-net
+
+volumes:
+  db_data:
+
+networks:
+  binaummah-net:
+    driver: bridge

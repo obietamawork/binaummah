@@ -1,0 +1,66 @@
+# ==============================================
+# Secrets & environment
+# ==============================================
+.env
+.env.*
+!.env.example
+
+# ==============================================
+# Database dumps (berisi data asli & kunci Midtrans)
+# docker-init-db/01-schema.sql tetap di-commit (skema + seed dev)
+# ==============================================
+*.sql
+*.sql.gz
+!docker-init-db/01-schema.sql
+
+# ==============================================
+# Logs
+# ==============================================
+logs/
+*.log
+error_log
+public_html/api/logs/
+
+# ==============================================
+# Backup / temporary files
+# ==============================================
+*.bak
+*.old
+*.orig
+*.tmp
+*.swp
+*~
+
+# ==============================================
+# User uploads (bukti donasi, foto profil, dll = data pribadi)
+# Struktur folder & file pengaman (.htaccess, profile_gate.php) tetap di-commit
+# ==============================================
+public_html/assets/uploads/**
+!public_html/assets/uploads/**/
+!public_html/assets/uploads/**/.htaccess
+!public_html/assets/uploads/**/.gitkeep
+!public_html/assets/uploads/profile_gate.php
+
+# ==============================================
+# Dependencies / tooling
+# ==============================================
+node_modules/
+
+# vendor/ tetap di-commit (Dockerfile tidak menjalankan composer install),
+# tapi file test/dev bawaan library tidak dibutuhkan saat runtime.
+# vendor/midtrans/midtrans-php/phpunit.xml berisi kunci sandbox demo Midtrans
+# yang memicu GitHub secret scanning.
+vendor/**/phpunit.xml
+vendor/**/phpunit.xml.dist
+vendor/**/test_bootstrap.php
+vendor/**/tests/
+vendor/**/examples/
+
+# ==============================================
+# OS / editor
+# ==============================================
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/

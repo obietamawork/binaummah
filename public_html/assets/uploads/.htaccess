@@ -1,0 +1,28 @@
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+# Block PHP/PHAR and similar from running
+<FilesMatch "\.(php|phtml|php[0-9]|phar)$">
+  Require all denied
+</FilesMatch>
+Options -ExecCGI
+Options -Indexes
+
+# ===== Uploads Hardening =====
+RewriteEngine On
+
+# Allow profile images public (dibuka kembali agar header & modal profil tampil)
+# (Jika ingin tetap proteksi ketat, pindahkan kembali rule ini atau gunakan endpoint proxy.)
+# RewriteRule ^profil/.*\.(?:png|jpe?g|webp|gif|svg)$ - [R=404,L]
+
+# Izinkan JSON metadata program donasi untuk konsumsi publik (misal pre-render / SEO). Jika ingin disembunyikan, uncomment.
+# RewriteRule ^program-donasi/program-.*\.json$ - [R=404,L]
+
+# Deny suspicious traversal encodings (normalize to 404 quietly)
+RewriteCond %{THE_REQUEST} (\.\./|%2e%2e|%5c) [NC]
+RewriteRule .* - [R=404,L]
+
+# Prevent direct access to hidden files
+<FilesMatch "^(\.|.*~)$">
+  Require all denied
+</FilesMatch>

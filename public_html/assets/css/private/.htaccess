@@ -1,0 +1,19 @@
+# Protect private assets - Deny direct access
+<Files "*">
+    Order Deny,Allow
+    Deny from all
+</Files>
+
+# Allow access only from specific internal requests
+<FilesMatch "\.(css|js)$">
+    SetEnvIf Referer "^https?://[^/]*(/bmtbinaummah/set/)" allow_admin
+    Order Deny,Allow
+    Deny from all
+    Allow from env=allow_admin
+</FilesMatch>
+
+# Block access to source files
+<FilesMatch "\.(php|inc|conf)$">
+    Order Deny,Allow
+    Deny from all
+</FilesMatch>

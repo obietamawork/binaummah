@@ -45,9 +45,9 @@ CREATE TABLE IF NOT EXISTS `pengguna` (
   UNIQUE KEY `email` (`email`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Default admin: email=admin@binaummah.com, password=admin123 (bcrypt)
+-- Local development admin only: email=admin@example.com, password=password (bcrypt)
 INSERT INTO `pengguna` (`nama_lengkap`, `email`, `password`, `role`, `status`, `google_2fa_enabled`) VALUES
-('Admin Dev', 'admin@binaummah.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'superadmin', 'aktif', 0);
+('Admin Dev', 'admin@example.com', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'superadmin', 'aktif', 0);
 
 -- --------------------------------------------------------
 -- Table: program_donasi
